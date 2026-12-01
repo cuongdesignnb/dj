@@ -8,7 +8,6 @@ import NeonButton from './NeonButton';
 import Container from '../ui/Container';
 import { fadeUp, staggerContainer } from '@/lib/animations';
 import AudioBars from '../ui/AudioBars';
-import DancingCrowd, { LaserLights, DiscoBall } from '../ui/DancingCrowd';
 import DESTINYShatter from '../ui/DESTINYShatter';
 import { stableUnit, stableSigned } from '@/lib/stable-visual';
 import type { HomeHeroContent, HomeMedia } from './types';
@@ -29,21 +28,20 @@ interface Particle {
   delay: number;
 }
 
+/** A few slow motes of light (accent and silver only) — atmosphere, not decoration. */
 function FloatingParticles() {
   const [particles, setParticles] = useState<Particle[]>([]);
 
   useEffect(() => {
-    const list: Particle[] = Array.from({ length: 30 }).map((_, index) => ({
-      width: stableUnit(index + 1) * 4 + 1,
-      height: stableUnit(index + 31) * 4 + 1,
+    const list: Particle[] = Array.from({ length: 10 }).map((_, index) => ({
+      width: stableUnit(index + 1) * 2.5 + 1,
+      height: stableUnit(index + 31) * 2.5 + 1,
       left: `${stableUnit(index + 61) * 100}%`,
       top: `${stableUnit(index + 91) * 100}%`,
       background: [
-        'rgb(var(--rave-accent-rgb)/0.6)',
-        'rgb(var(--rave-purple-rgb)/0.5)',
-        'rgb(var(--rave-blue-rgb)/0.5)',
-        'rgb(var(--rave-magenta-rgb)/0.5)',
-      ][Math.floor(stableUnit(index + 121) * 4)],
+        'rgb(var(--rave-accent-rgb)/0.45)',
+        'rgb(var(--rave-silver-rgb)/0.4)',
+      ][Math.floor(stableUnit(index + 121) * 2)],
       yMove: -30 - stableUnit(index + 151) * 40,
       xMove: stableSigned(index + 181, 10),
       duration: 4 + stableUnit(index + 211) * 4,
@@ -74,8 +72,7 @@ function FloatingParticles() {
           animate={{
             y: [0, p.yMove, 0],
             x: [0, p.xMove, 0],
-            opacity: [0.2, 0.8, 0.2],
-            scale: [1, 1.5, 1],
+            opacity: [0.1, 0.45, 0.1],
           }}
           transition={{
             duration: p.duration,
@@ -89,86 +86,19 @@ function FloatingParticles() {
   );
 }
 
+/** Two faint electric-blue beams from above: they frame the wordmark without crossing it. */
 function EnhancedLaserBeams() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none z-[3]">
-      {/* Laser 1 - Magenta Left */}
       <motion.div
-        className="absolute top-0 left-1/4 w-[2px] h-[150%] bg-gradient-to-b from-rave-magenta via-rave-magenta/50 to-transparent origin-top will-change-[transform,opacity]"
-        style={{ filter: 'blur(1px)' }}
-        animate={{
-          rotate: [-25, 20, -25],
-          opacity: [0.3, 0.6, 0.3],
-        }}
-        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute top-0 left-[22%] w-px h-[140%] bg-gradient-to-b from-rave-red/70 via-rave-red/15 to-transparent origin-top will-change-[transform,opacity]"
+        animate={{ rotate: [-22, -12, -22], opacity: [0.12, 0.28, 0.12] }}
+        transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
       />
-
-      {/* Laser Glow Effect */}
       <motion.div
-        className="absolute top-0 left-1/4 w-[8px] h-[150%] bg-gradient-to-b from-rave-magenta/20 to-transparent origin-top -translate-x-1/2 will-change-[transform,opacity]"
-        animate={{
-          rotate: [-25, 20, -25],
-          opacity: [0.1, 0.3, 0.1],
-        }}
-        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-      />
-
-      {/* Laser 2 - Blue Right */}
-      <motion.div
-        className="absolute top-0 right-1/4 w-[2px] h-[150%] bg-gradient-to-b from-rave-blue via-rave-blue/50 to-transparent origin-top will-change-[transform,opacity]"
-        style={{ filter: 'blur(1px)' }}
-        animate={{
-          rotate: [25, -20, 25],
-          opacity: [0.3, 0.6, 0.3],
-        }}
-        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-      />
-
-      {/* Laser Glow Effect 2 */}
-      <motion.div
-        className="absolute top-0 right-1/4 w-[8px] h-[150%] bg-gradient-to-b from-rave-blue/20 to-transparent origin-top -translate-x-1/2 will-change-[transform,opacity]"
-        animate={{
-          rotate: [25, -20, 25],
-          opacity: [0.1, 0.3, 0.1],
-        }}
-        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-      />
-
-      {/* Laser 3 - Red Center */}
-      <motion.div
-        className="absolute top-0 left-1/2 w-[3px] h-[150%] bg-gradient-to-b from-rave-red to-transparent origin-top will-change-[transform,opacity]"
-        style={{ filter: 'blur(2px)' }}
-        animate={{
-          rotate: [-10, 15, -10],
-          opacity: [0.4, 0.8, 0.4],
-          scaleX: [1, 1.5, 1],
-        }}
-        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 2.5 }}
-      />
-
-      {/* Laser 4 - Purple Accent */}
-      <motion.div
-        className="absolute top-0 left-1/3 w-[1px] h-[150%] bg-gradient-to-b from-rave-purple to-transparent origin-top will-change-[transform,opacity]"
-        style={{ filter: 'blur(1px)' }}
-        animate={{
-          rotate: [-35, -15, -35],
-          opacity: [0.2, 0.5, 0.2],
-        }}
-        transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-      />
-
-      {/* Moving Laser Sweep */}
-      <motion.div
-        className="absolute top-0 w-[1px] h-[120%] bg-gradient-to-b from-white/50 to-transparent origin-top will-change-[transform,opacity]"
-        animate={{
-          left: ['0%', '100%'],
-          opacity: [0, 0.5, 0],
-        }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: 'linear',
-        }}
+        className="absolute top-0 right-[22%] w-px h-[140%] bg-gradient-to-b from-rave-red/70 via-rave-red/15 to-transparent origin-top will-change-[transform,opacity]"
+        animate={{ rotate: [22, 12, 22], opacity: [0.12, 0.28, 0.12] }}
+        transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
       />
     </div>
   );
@@ -191,126 +121,48 @@ function HeroBackground({ image, video }: { image: string; video: string | null 
       className="absolute inset-0"
       style={{ scale, opacity }}
     >
-      {/* Hero background image with pulse */}
-      <motion.div
-        className="absolute inset-0 bg-cover bg-center will-change-[transform,opacity]"
-        style={{ backgroundImage: `url(${image})` }}
-        animate={{
-          scale: [1, 1.02, 1],
-        }}
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-      />
-
-      {/* Optional background video from Admin › Content › Homepage › Hero. The image above
-          stays as the poster and is all that reduced-motion visitors see. */}
-      {video && !reduced && (
-        <video
-          key={video}
-          src={video}
-          poster={image}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          aria-hidden
-          tabIndex={-1}
-          data-hero-video=""
-          className="absolute inset-0 h-full w-full object-cover"
+      {/* Photo / video, desaturated and dimmed so the stage lights (often purple) never tint the page. */}
+      <div data-hero-photo="" className="absolute inset-0 [filter:grayscale(1)_brightness(0.5)_contrast(1.08)]">
+        <motion.div
+          className="absolute inset-0 bg-cover bg-center will-change-transform"
+          style={{ backgroundImage: `url(${image})` }}
+          animate={{ scale: [1, 1.02, 1] }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
         />
-      )}
 
-      {/* Disco Ball */}
-      <DiscoBall />
+        {/* Optional background video from Admin › Content › Homepage › Hero. The image above
+            stays as the poster and is all that reduced-motion visitors see. */}
+        {video && !reduced && (
+          <video
+            key={video}
+            src={video}
+            poster={image}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden
+            tabIndex={-1}
+            data-hero-video=""
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
+      </div>
 
-      {/* Laser Lights */}
-      <LaserLights />
+      {/* Deep navy wash over the monochrome photo (theme colour), then darken towards the edges. */}
+      <div className="absolute inset-0 mix-blend-color" style={{ background: 'rgb(var(--rave-hero-tint-rgb))' }} />
+      <div className="absolute inset-0 bg-gradient-to-b from-rave-black/85 via-rave-black/65 to-rave-black" />
+      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at center, transparent 35%, rgb(var(--rave-black-rgb)/0.75) 100%)' }} />
 
-      {/* Dancing Crowd Silhouettes */}
-      <DancingCrowd count={20} />
-
-      {/* Gradient overlays */}
-      <div className="absolute inset-0 bg-gradient-to-b from-rave-black/90 via-rave-black/60 to-rave-black" />
-      <div className="absolute inset-0 bg-gradient-to-r from-rave-red/10 via-transparent to-rave-purple/10" />
-
-      {/* Side light beams */}
-      <div className="absolute top-0 left-0 w-1/3 h-full bg-gradient-to-r from-rave-red/5 to-transparent" />
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-rave-purple/5 to-transparent" />
-
-      {/* Animated ambient glow - bass pulse effect */}
+      {/* One soft electric-blue glow behind the wordmark. */}
       <motion.div
-        className="absolute inset-0 will-change-[transform,opacity]"
-        style={{ background: 'radial-gradient(ellipse at center, rgb(var(--rave-accent-rgb)/0.12) 0%, transparent 70%)' }}
-        animate={{ opacity: [0.67, 1, 0.67] }}
-        transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-      />
-
-      {/* Intense ambient orbs - multiple floating lights */}
-      <motion.div
-        className="absolute w-96 h-96 rounded-full will-change-[transform,opacity]"
-        style={{
-          top: '20%',
-          left: '10%',
-          background: 'radial-gradient(circle, rgb(var(--rave-accent-rgb)/0.15) 0%, transparent 70%)',
-          filter: 'blur(60px)',
-        }}
-        animate={{
-          x: [0, 50, -30, 20, 0],
-          y: [0, -30, 20, -20, 0],
-          scale: [1, 1.2, 0.9, 1.1, 1],
-          opacity: [0.4, 0.7, 0.5, 0.6, 0.4],
-        }}
-        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-      />
-
-      <motion.div
-        className="absolute w-72 h-72 rounded-full will-change-[transform,opacity]"
-        style={{
-          top: '30%',
-          right: '15%',
-          background: 'radial-gradient(circle, rgb(var(--rave-purple-rgb)/0.12) 0%, transparent 70%)',
-          filter: 'blur(50px)',
-        }}
-        animate={{
-          x: [0, -40, 30, -20, 0],
-          y: [0, 40, -30, 20, 0],
-          scale: [1, 1.3, 1, 1.2, 1],
-          opacity: [0.3, 0.6, 0.4, 0.5, 0.3],
-        }}
-        transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-      />
-
-      <motion.div
-        className="absolute w-64 h-64 rounded-full will-change-[transform,opacity]"
-        style={{
-          bottom: '25%',
-          left: '30%',
-          background: 'radial-gradient(circle, rgb(var(--rave-magenta-rgb)/0.1) 0%, transparent 70%)',
-          filter: 'blur(45px)',
-        }}
-        animate={{
-          x: [0, 30, -20, 10, 0],
-          y: [0, 20, -30, 10, 0],
-          scale: [1, 1.1, 0.95, 1.05, 1],
-          opacity: [0.3, 0.5, 0.4, 0.5, 0.3],
-        }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 4 }}
-      />
-
-      {/* Aurora-like gradient overlay */}
-      <motion.div
-        className="absolute inset-0 will-change-[transform,opacity]"
-        style={{
-          background: 'linear-gradient(135deg, rgb(var(--rave-accent-rgb)/0.05) 0%, rgb(var(--rave-purple-rgb)/0.05) 50%, rgb(var(--rave-blue-rgb)/0.05) 100%)',
-          mixBlendMode: 'screen',
-        }}
-        animate={{
-          opacity: [0.3, 0.6, 0.4, 0.5, 0.3],
-        }}
+        className="absolute inset-0 will-change-[opacity]"
+        style={{ background: 'radial-gradient(ellipse 55% 35% at 50% 45%, rgb(var(--rave-accent-rgb)/0.08) 0%, transparent 70%)' }}
+        animate={{ opacity: [0.6, 1, 0.6] }}
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
       />
 
-      {/* Bottom crowd silhouette overlay */}
       <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-rave-black to-transparent" />
     </motion.div>
   );
@@ -323,31 +175,10 @@ function DestinyTitle({ text, animation }: { text: string; animation: HomeMedia 
       className="relative flex items-center justify-center py-2 my-0 select-none"
     >
       <h1 className="sr-only">{text}</h1>
-      {/* Concentric expanding bass beats */}
-      {Array.from({ length: 4 }).map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute rounded-full border border-rave-red/35 will-change-[transform,opacity]"
-          style={{
-            width: i === 0 ? 140 : i === 1 ? 200 : i === 2 ? 280 : 350,
-            height: i === 0 ? 140 : i === 1 ? 200 : i === 2 ? 280 : 350,
-          }}
-          animate={{
-            scale: [0.8, 1.8],
-            opacity: [0.4, 0],
-          }}
-          transition={{
-            duration: 2.4,
-            repeat: Infinity,
-            delay: i * 0.6,
-            ease: 'easeOut',
-          }}
-        />
-      ))}
 
       {/* The CMS-selected SVG takes over when present; the canvas effect remains the safe fallback. */}
       {animation?.src ? (
-        <div className="relative left-1/2 z-10 -mt-8 flex h-[clamp(280px,48vw,720px)] w-screen max-w-none -translate-x-1/2 items-center justify-center overflow-visible sm:-mt-12 lg:-mt-40">
+        <div className="relative left-1/2 z-10 -mt-8 flex h-[clamp(280px,48vw,720px)] w-screen max-w-none -translate-x-1/2 items-center justify-center overflow-visible sm:-mt-12 sm:-mb-10 lg:-mt-40 lg:-mb-36">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -384,14 +215,14 @@ function AudioVisualizer() {
       initial={{ opacity: 0, scaleY: 0 }}
       animate={{ opacity: 1, scaleY: 1 }}
       transition={{ delay: 0.8, duration: 0.5 }}
-      className="flex items-center justify-center gap-2 mt-4"
+      className="flex items-center justify-center gap-2 mt-4 opacity-80"
     >
       <AudioBars
         count={7}
-        width={5}
-        height={45}
+        width={4}
+        height={36}
         gap={4}
-        colors={[hex(palette.accent), hex(palette.accent2), hex(palette.magenta), hex(palette.purple), hex(palette.accent)]}
+        colors={[hex(palette.accent), hex(palette.silver), hex(palette.accent2), hex(palette.silver), hex(palette.accent)]}
         minHeight={0.25}
         maxHeight={1}
       />
@@ -399,9 +230,31 @@ function AudioVisualizer() {
   );
 }
 
+/** Partners from Admin › Partners, small and below the call to action: Connection is seen first. */
+function HeroSponsors() {
+  const sponsors = useSponsors();
+  if (!sponsors.length) return null;
+  return (
+    <motion.div variants={fadeUp} data-sponsor-slot="hero" className="mt-10 sm:mt-14 w-full max-w-3xl border-t border-white/[0.08] pt-6">
+      <div className="flex flex-wrap items-end justify-center gap-x-10 gap-y-5 sm:gap-x-14">
+        {sponsors.map((sponsor) => (
+          <div key={sponsor.id} className="flex flex-col items-center gap-2 opacity-75 transition-opacity duration-300 hover:opacity-100">
+            {sponsor.role && (
+              <span className="text-[9px] tracking-[0.3em] uppercase text-rave-muted font-heading font-semibold">{sponsor.role}</span>
+            )}
+            <div className="h-[26px] sm:h-[30px] flex items-center select-none">
+              <PartnerLogo logo={sponsor.logo} name={sponsor.name} eager className="h-full w-auto max-w-[130px] object-contain" />
+            </div>
+            <span className="sr-only"> {sponsor.name}</span>
+          </div>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
 /** The brand banner: Connection itself, not a single event. Events are chosen in the section below. */
 export default function HeroSection({ content, animation = null, background = { image: null, video: null } }: { content: HomeHeroContent; animation?: HomeMedia | null; background?: { image: string | null; video: string | null } }) {
-  const sponsors = useSponsors();
   return (
     <section data-home-hero="" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-[84px]">
       {/* Background layers */}
@@ -413,23 +266,6 @@ export default function HeroSection({ content, animation = null, background = { 
       {/* Particles */}
       <FloatingParticles />
 
-      {/* Grid overlay */}
-      <div className="absolute inset-0 bg-rave-grid opacity-30" />
-
-      {/* Scan line effect */}
-      <motion.div
-        className="absolute inset-0 pointer-events-none z-20 overflow-hidden will-change-[transform,opacity]"
-        animate={{
-          opacity: [0, 0.03, 0],
-        }}
-        transition={{ duration: 4, repeat: Infinity }}
-      >
-        <div
-          className="w-full h-[2px] bg-gradient-to-r from-transparent via-white/50 to-transparent"
-          style={{ animation: 'scanline 4s linear infinite' }}
-        />
-      </motion.div>
-
       {/* Content */}
       <Container className="relative z-10 py-16 md:py-24">
         <motion.div
@@ -438,44 +274,6 @@ export default function HeroSection({ content, animation = null, background = { 
           animate="visible"
           className="flex flex-col items-center text-center gap-4"
         >
-          {/* Sponsors from Admin › Partners (published, with a logo) */}
-          {sponsors.length > 0 && (
-            <motion.div
-              variants={fadeUp}
-              data-sponsor-slot="hero"
-              className="flex flex-wrap items-stretch justify-center gap-x-8 gap-y-6 md:gap-x-12 mb-4"
-            >
-              {sponsors.map((sponsor, index) => (
-                <div key={sponsor.id} className="flex items-stretch gap-8 md:gap-12">
-                  {index > 0 && (
-                    <motion.div
-                      aria-hidden
-                      className="hidden sm:block w-px bg-white/10 self-stretch"
-                      initial={{ scaleY: 0 }}
-                      animate={{ scaleY: 1 }}
-                      transition={{ delay: 0.3, duration: 0.5 }}
-                    />
-                  )}
-                  <motion.div
-                    className="flex flex-col items-center gap-2"
-                    whileHover={{ scale: 1.05 }}
-                    transition={{ type: 'spring', stiffness: 300 }}
-                  >
-                    {sponsor.role && (
-                      <span className="text-[10px] tracking-[0.35em] uppercase text-rave-muted font-heading font-semibold">{sponsor.role}</span>
-                    )}
-                    <div className="h-[44px] sm:h-[50px] flex items-center select-none">
-                      <PartnerLogo logo={sponsor.logo} name={sponsor.name} eager className="h-full w-auto max-w-[200px] object-contain" />
-                    </div>
-                    <span className="text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-rave-red font-heading font-extrabold mt-1">
-                      {sponsor.role ? `${sponsor.role} ${sponsor.name}` : sponsor.name}
-                    </span>
-                  </motion.div>
-                </div>
-              ))}
-            </motion.div>
-          )}
-
           {/* Tagline */}
           {content.eyebrow && (
             <motion.p
@@ -486,7 +284,7 @@ export default function HeroSection({ content, animation = null, background = { 
             </motion.p>
           )}
 
-          {/* CONNECTION wordmark with pulsing subwoofer circles */}
+          {/* CONNECTION wordmark */}
           <DestinyTitle text={content.title} animation={animation} />
 
           {/* Audio Visualizer */}
@@ -511,7 +309,7 @@ export default function HeroSection({ content, animation = null, background = { 
                   »
                 </span>
               }
-              className="!px-10 !py-4.5 !rounded-full !text-base sm:!text-lg border border-white/15 hover:border-rave-red shadow-[0_0_30px_rgb(var(--rave-accent-rgb)/0.65)] hover:shadow-[0_0_40px_rgb(var(--rave-accent-rgb)/0.85)]"
+              className="!px-10 !py-4.5 !rounded-full !text-base sm:!text-lg border border-white/15 hover:border-rave-red shadow-[0_0_22px_rgb(var(--rave-accent-rgb)/0.35)] hover:shadow-[0_0_32px_rgb(var(--rave-accent-rgb)/0.55)]"
             >
               {content.primary.label}
             </NeonButton>
@@ -521,25 +319,13 @@ export default function HeroSection({ content, animation = null, background = { 
               </NeonButton>
             )}
           </motion.div>
+
+          <HeroSponsors />
         </motion.div>
       </Container>
 
       {/* Bottom fade */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-rave-black to-transparent z-10" />
-
-      {/* Corner decorations */}
-      <motion.div
-        className="absolute top-20 left-4 w-16 h-16 border-l-2 border-t-2 border-rave-red/30"
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 1.2 }}
-      />
-      <motion.div
-        className="absolute top-20 right-4 w-16 h-16 border-r-2 border-t-2 border-rave-red/30"
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 1.3 }}
-      />
     </section>
   );
 }

@@ -20,6 +20,8 @@ export interface SitePalette {
   magenta: Rgb;
   purple: Rgb;
   blue: Rgb;
+  /** Silver / chrome highlights. */
+  silver: Rgb;
   /** Solid card fill (the highlighted ticket tier). */
   strong: Rgb;
   /** Soft highlight tints for the hero particles. */
@@ -33,6 +35,7 @@ export const SITE_PALETTES: Record<SiteTheme, SitePalette> = {
     magenta: [255, 10, 120],
     purple: [139, 44, 255],
     blue: [46, 107, 255],
+    silver: [205, 205, 215],
     strong: [227, 28, 53],
     tints: [[255, 240, 245], [255, 200, 225], [255, 170, 210], [230, 180, 255], [255, 220, 235]],
   },
@@ -42,6 +45,7 @@ export const SITE_PALETTES: Record<SiteTheme, SitePalette> = {
     magenta: [0, 108, 168],
     purple: [0, 108, 168],
     blue: [196, 208, 220],
+    silver: [196, 208, 220],
     strong: [0, 108, 168],
     tints: [[245, 250, 255], [229, 246, 255], [196, 208, 220], [112, 217, 255], [137, 155, 170]],
   },

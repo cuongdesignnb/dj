@@ -120,7 +120,7 @@ export default function Header({ ctaHref, ctaLabel }: HeaderProps = {}) {
                 className="absolute inset-0 bg-rave-red/20 rounded-lg blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                 style={{ margin: '-10px' }}
               />
-              <SiteLogo priority className="h-[52px] sm:h-[58px] w-auto max-w-[220px] object-contain relative z-10" />
+              <SiteLogo priority className={`${scrolled ? 'h-[58px] sm:h-[64px]' : 'h-[64px] sm:h-[74px] lg:h-[80px]'} w-auto max-w-[240px] object-contain relative z-10 transition-[height] duration-500`} />
             </motion.div>
           </Link>
 

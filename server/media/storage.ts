@@ -7,6 +7,7 @@ import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { db } from '@/server/db/client';
 import { env, runtimeConfig } from '@/server/config';
 import { ApiError, notFound, validationError } from '@/server/errors';
+import { refineConnectionLandWordmark } from './hero-svg';
 
 const MAX_MEDIA_BYTES = 20 * 1024 * 1024;
 const ALLOWED_MIME = /^(image|video)\//;
@@ -59,6 +60,9 @@ function optimizeHeroSvg(bytes: Buffer) {
       '<!-- data-hero-static-base --><use href="#word3d" opacity=".22"/>\n<!-- the word, split into pieces -->',
     );
   }
+
+  // The CONNECTION LAND wordmark: calmer light, crisp chrome letters (see hero-svg.ts).
+  source = refineConnectionLandWordmark(source);
 
   return Buffer.from(source, 'utf8');
 }

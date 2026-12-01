@@ -57,7 +57,7 @@ test('choosing Highland in Settings › Site recolours every public page, but no
     await page.goto(path);
     await expect(page.locator('html'), path).toHaveAttribute('data-theme', 'highland');
     expect(await accentOf(page), path).toBe(ICE);
-    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), path).toBe('rgb(0, 9, 14)');
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), path).toBe('rgb(2, 6, 15)');
   }
   // Solid ice-cyan buttons use dark text so labels stay readable.
   await page.goto('/');

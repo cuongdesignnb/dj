@@ -43,7 +43,7 @@ function media(value: unknown, options?: { presentation?: 'hero' }): HomeMedia |
   const raw = record(value);
   if (typeof raw.src !== 'string' || !raw.src) return null;
   const src = options?.presentation === 'hero' && raw.src.startsWith('/api/v1/media/')
-    ? `${raw.src}${raw.src.includes('?') ? '&' : '?'}presentation=hero`
+    ? `${raw.src}${raw.src.includes('?') ? '&' : '?'}presentation=hero&v=2`
     : raw.src;
   return { src, alt: typeof raw.alt === 'string' ? raw.alt : '', width: typeof raw.width === 'number' ? raw.width : null, height: typeof raw.height === 'number' ? raw.height : null };
 }

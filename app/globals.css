@@ -51,6 +51,8 @@
   --rave-magenta-rgb: 255 10 120;
   --rave-purple-rgb: 139 44 255;
   --rave-blue-rgb: 46 107 255;
+  --rave-silver-rgb: 205 205 215;
+  --rave-hero-tint-rgb: 46 6 14;
   --rave-black-rgb: 3 3 5;
   --rave-deep-rgb: 7 7 13;
   --rave-strong-rgb: 227 28 53;
@@ -73,7 +75,7 @@
 /*
  * Highland: "Electric Blue × Liquid Chrome". Roughly 70% dark backgrounds,
  * 20% silver/white, 10% electric blue.
- *   backgrounds #00090E / #071923, brand blue #04B8FC, ice blue #70D9FF,
+ *   backgrounds #02060F / #060D1C (deep black-navy), brand blue #04B8FC, ice blue #70D9FF,
  *   deep blue #006CA8, silver #C4D0DC, text #F5FAFF / #94A6B5.
  */
 [data-theme="highland"] {
@@ -82,8 +84,10 @@
   --rave-magenta-rgb: 0 108 168;
   --rave-purple-rgb: 0 108 168;
   --rave-blue-rgb: 196 208 220;
-  --rave-black-rgb: 0 9 14;
-  --rave-deep-rgb: 7 25 35;
+  --rave-silver-rgb: 196 208 220;
+  --rave-hero-tint-rgb: 8 24 58;
+  --rave-black-rgb: 2 6 15;
+  --rave-deep-rgb: 6 13 28;
   --rave-strong-rgb: 0 108 168;
   --rave-strong-from: #04B8FC;
   --rave-strong-to: #006CA8;
@@ -91,10 +95,10 @@
   --rave-ice: #70D9FF;
   --rave-electric-gradient: linear-gradient(100deg, #006CA8 0%, #04B8FC 50%, #70D9FF 100%);
   --rave-chrome-gradient: linear-gradient(100deg, #526575 0%, #F5FAFF 22%, #899BAA 48%, #E5F6FF 74%, #526575 100%);
-  --color-rave-black: #00090E;
-  --color-rave-deep: #071923;
-  --color-rave-panel: #0A1E2A;
-  --color-rave-panel2: #0F2733;
+  --color-rave-black: #02060F;
+  --color-rave-deep: #060D1C;
+  --color-rave-panel: #0A1526;
+  --color-rave-panel2: #0F1D31;
   --color-rave-red: #04B8FC;
   --color-rave-red2: #70D9FF;
   --color-rave-magenta: #006CA8;
@@ -192,7 +196,8 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: .12;
+  /* Barely there: the owner asked for a cleaner, less busy background. */
+  opacity: .035;
   background-image: radial-gradient(rgba(255,255,255,.8) 1px, transparent 1px);
   background-size: 18px 18px;
   mix-blend-mode: screen;
