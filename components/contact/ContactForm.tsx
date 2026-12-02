@@ -2,10 +2,11 @@
 
 import { useState } from 'react';
 import { useToast } from '@/components/shared/toast/ToastProvider';
+import { DEFAULT_ENQUIRY_TYPES } from '@/lib/contact/enquiry-types';
 
 const inputClass = 'w-full rounded-[10px] border border-white/[0.12] bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition focus:border-rave-red/70 focus:ring-2 focus:ring-rave-red/20';
 
-export default function ContactForm() {
+export default function ContactForm({ enquiryTypes = [...DEFAULT_ENQUIRY_TYPES] }: { enquiryTypes?: string[] }) {
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -61,7 +62,7 @@ export default function ContactForm() {
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="text-sm text-white/90">Phone <span className="text-white/40">(optional)</span><input className={`${inputClass} mt-2`} name="phone" maxLength={40} autoComplete="tel" /></label>
-        <label className="text-sm text-white/90">Enquiry type<select className={`${inputClass} mt-2`} name="enquiryType" defaultValue="general"><option value="general">General enquiry</option><option value="partnership">Partnership</option><option value="tickets">Tickets</option><option value="vip-tables">VIP tables</option><option value="media">Media</option></select></label>
+        <label className="text-sm text-white/90">Enquiry type<select className={`${inputClass} mt-2 [color-scheme:dark]`} name="enquiryType" defaultValue={enquiryTypes[0]}>{enquiryTypes.map((label) => <option key={label} value={label} className="bg-rave-panel text-white">{label}</option>)}</select></label>
       </div>
       <label className="block text-sm text-white/90">Message<textarea className={`${inputClass} mt-2 min-h-36 resize-y`} name="message" required minLength={5} maxLength={5000} /></label>
       <button type="submit" disabled={pending} className="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-rave-red px-7 font-heading text-sm font-bold uppercase tracking-[0.14em] text-white transition hover:bg-rave-red2 disabled:cursor-not-allowed disabled:opacity-60">{pending ? 'Sending…' : 'Send message'}</button>

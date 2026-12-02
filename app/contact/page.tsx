@@ -4,13 +4,18 @@ import Header from '@/components/home/Header';
 import ContactForm from '@/components/contact/ContactForm';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { getContentSeo } from '@/lib/seo/content';
+import { contactEnquiryTypes } from '@/server/services/contact-content';
+
+// Enquiry types are edited in Admin › Content › Contact.
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getContentSeo('contact', { title: 'Contact Connection Rave', description: 'Send a message to the Connection Rave team about events, tickets, partnerships or VIP tables.' });
   return buildMetadata({ ...seo, path: '/contact' });
 }
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const enquiryTypes = await contactEnquiryTypes();
   return (
     <main className="min-h-screen bg-rave-black text-white">
       <Header />
@@ -24,7 +29,7 @@ export default function ContactPage() {
         <div className="rounded-[16px] border border-white/[0.1] bg-rave-panel/60 p-5 sm:p-8">
           <h2 className="font-heading text-xl font-bold uppercase tracking-[0.1em]">Send an enquiry</h2>
           <p className="mt-2 mb-7 text-sm text-white/55">The form is delivered to the site&apos;s contact inbox when that integration is configured.</p>
-          <ContactForm />
+          <ContactForm enquiryTypes={enquiryTypes} />
         </div>
       </section>
     </main>

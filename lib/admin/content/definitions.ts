@@ -1,6 +1,7 @@
 import { f, section } from '@/lib/admin/common/fields';
 import type { SingletonDefinition } from '@/lib/admin/common/resource';
 import type { FieldConfig, FormSection } from '@/lib/admin/common/schema';
+import { DEFAULT_ENQUIRY_TYPES, ENQUIRY_TYPE_MAX } from '@/lib/contact/enquiry-types';
 
 // Page content editors. They edit content and data only — layout and motion
 // stay in code.
@@ -181,6 +182,7 @@ export const contactContentDefinition: SingletonDefinition = {
     address: '',
     mapUrl: '',
     formIntro: { en: '' },
+    enquiryTypes: DEFAULT_ENQUIRY_TYPES.map((label) => ({ label })),
   }),
   form: {
     titleKey: 'eventLocation',
@@ -199,6 +201,11 @@ export const contactContentDefinition: SingletonDefinition = {
         f.locArea('vipContact', 'VIP contact'),
         f.locArea('formIntro', 'Form introduction'),
       ]),
+      section('enquiries', 'Enquiry types', [
+        f.repeater('enquiryTypes', 'Enquiry types', [
+          f.text('label', 'Name', { required: true, maxLength: ENQUIRY_TYPE_MAX, placeholder: 'e.g. Artist Booking' }),
+        ], { itemLabelKey: 'label', itemNoun: 'Enquiry type' }),
+      ], { description: 'The choices in the contact form, in this order. The first one is selected by default. The chosen type is shown in the email the team receives.' }),
     ],
   },
 };
