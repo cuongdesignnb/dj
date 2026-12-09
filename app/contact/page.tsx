@@ -21,7 +21,7 @@ export default async function ContactPage() {
       <Header />
       <section className="mx-auto grid w-full max-w-[1180px] gap-12 px-4 pb-20 pt-32 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8 lg:pt-40">
         <div>
-          <p className="font-heading text-xs font-bold uppercase tracking-[0.3em] text-rave-red">Connection Rave</p>
+          <p className="font-heading text-xs font-bold uppercase tracking-[0.3em] text-rave-red">Connection Land</p>
           <h1 className="mt-4 font-heading text-5xl font-black uppercase leading-[0.95] sm:text-6xl">Let&apos;s connect.</h1>
           <p className="mt-6 max-w-md text-base leading-relaxed text-white/70">Have a question about an event, tickets, partnerships or VIP tables? Send the team a message and we&apos;ll get back to you through the details you provide.</p>
           <p className="mt-6 max-w-md text-sm leading-relaxed text-white/45">Contact details are shown here only when they have been confirmed in the site settings.</p>
