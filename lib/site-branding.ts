@@ -9,7 +9,7 @@ export interface SiteBranding {
 }
 
 export const DEFAULT_SITE_BRANDING: SiteBranding = {
-  name: 'Connection Rave',
+  name: 'Connection Land',
   logo: { src: '/assets/logo-connection.svg', alt: 'Connection — Sound Meets Soul' },
   favicon: null,
   theme: DEFAULT_SITE_THEME,

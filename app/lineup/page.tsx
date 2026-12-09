@@ -21,7 +21,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const params = await searchParams;
   const hasFilter = params.country !== undefined;
   const [seo, listing] = await Promise.all([
-    getContentSeo('lineup', { title: 'Artist Lineup | Connection Rave', description: 'Meet the published artists connected to Connection Rave events.' }),
+    getContentSeo('lineup', { title: 'Artist Lineup | Connection Land', description: 'Meet the published artists connected to Connection Land events.' }),
     fetchPublicListingContent(publicApiBaseUrl(), 'lineup-list'),
   ]);
   return buildMetadata({

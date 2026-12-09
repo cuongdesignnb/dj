@@ -15,12 +15,12 @@ export const siteSettingsDefinition: SingletonDefinition = {
   apiPath: 'settings/site',
   permission: 'settings',
   seed: () => ({
-    siteName: 'Connection Rave',
+    siteName: 'Connection Land',
     tagline: 'Sound Meets Soul',
     logo: { src: '/assets/logo-connection.svg', alt: 'Connection logo', mediaId: null },
     favicon: null,
     theme: 'connection',
-    defaultTitle: 'Connection Rave',
+    defaultTitle: 'Connection Land',
     defaultDescription: '',
     ogImage: null,
     defaultEventId: '',
@@ -159,7 +159,7 @@ export const emailSettingsDefinition: SingletonDefinition = {
         f.readonly('passwordStatus', 'Stored password'),
       ], { description: 'Use the SMTP details from your email provider (Gmail / Google Workspace, Outlook, Zoho, your web host…).' }),
       section('sender', 'Sender & look', [
-        f.text('fromName', 'From name', { width: 'half', placeholder: 'Connection Rave' }),
+        f.text('fromName', 'From name', { width: 'half', placeholder: 'Connection Land' }),
         f.email('fromEmail', 'From email', { help: 'Most providers only allow the address you log in with.' }),
         f.email('replyTo', 'Reply-to email', { help: 'Optional. Notifications reply to the visitor instead.' }),
         f.media('emailLogo', 'Logo in emails', { help: 'Shown at the top of every email, on a dark background. Empty: the site logo (Settings › Website) is used. A PNG with a transparent background looks best.' }),

@@ -19,10 +19,10 @@ import type { HomeAftermovie, HomeAlbum, HomeArtist, HomeEventCard, HomeFooterDa
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Connection Rave | Music, Events & Experiences',
+  title: 'Connection Land | Music, Events & Experiences',
   description: 'Connection brings music, energy and people together. Find upcoming events, artists, aftermovies and past nights.',
   openGraph: {
-    title: 'Connection Rave',
+    title: 'Connection Land',
     description: 'Connection brings music, energy and people together. Find upcoming events, artists, aftermovies and past nights.',
     images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: 'Connection logo' }],
   },

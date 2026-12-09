@@ -25,7 +25,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const result = await loadGallery();
   const hasPublished = 'data' in result && result.data.collections.some((collection) => collection.status === 'published' && collection.indexable !== false);
   const [seo, listing] = await Promise.all([
-    getContentSeo('gallery', { title: 'Gallery | Connection Rave', description: 'Explore published Connection Rave visual collections, artist moments, venue visuals and event atmosphere.' }),
+    getContentSeo('gallery', { title: 'Gallery | Connection Land', description: 'Explore published Connection Land visual collections, artist moments, venue visuals and event atmosphere.' }),
     fetchPublicListingContent(publicApiBaseUrl(), 'gallery-list'),
   ]);
   return buildMetadata({

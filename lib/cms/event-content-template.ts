@@ -50,7 +50,7 @@ export function eventContentTemplate(kind: EventContentKind, event: EventContent
       provider: { unavailableNote: 'The ticket provider link will be published when confirmed by the organiser.' },
       finalCta: { title, subtitle: 'Event details and updates are on the event page.', primary: action('View event', eventHref), secondary: action('Contact us', '/contact'), background: null },
       footer: { email: null, phone: null, legalTermsHref: '/terms', legalPrivacyHref: '/privacy' },
-      seo: seo(`${title} Tickets | Connection Rave`, `Ticket information for ${title}.`),
+      seo: seo(`${title} Tickets | Connection Land`, `Ticket information for ${title}.`),
     };
   }
 
@@ -64,7 +64,7 @@ export function eventContentTemplate(kind: EventContentKind, event: EventContent
       infoItems: [],
       faq: [],
       finalCta: { title: 'Request a VIP booth', subtitle: 'Share your preferred setup and the team will confirm availability.', primary: action('Request a booth', eventScopedHref('/book-now', event.slug)), secondary: action('View event', eventHref), background: null },
-      seo: seo(`${title} VIP Tables | Connection Rave`, `VIP table and bottle information for ${title}.`),
+      seo: seo(`${title} VIP Tables | Connection Land`, `VIP table and bottle information for ${title}.`),
     };
   }
 
@@ -79,6 +79,6 @@ export function eventContentTemplate(kind: EventContentKind, event: EventContent
     faq: [],
     faqContext: 'VIP questions',
     finalCta: { title, subtitle: 'Event details and updates are on the event page.', primary: action('View event', eventHref), secondary: action('Contact us', '/contact'), background: null },
-    seo: seo(`${title} VIP Booking Request | Connection Rave`, `Send a VIP table booking request for ${title}.`),
+    seo: seo(`${title} VIP Booking Request | Connection Land`, `Send a VIP table booking request for ${title}.`),
   };
 }

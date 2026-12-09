@@ -36,7 +36,7 @@ test('admin tour starts once, can be skipped, stays skipped, and the Guide butto
   const page = await tourPage(browser, viewer);
   await page.goto('/admin');
   await expect(popover(page)).toBeVisible();
-  await expect(popover(page)).toContainText('Welcome to the Connection Rave admin');
+  await expect(popover(page)).toContainText('Welcome to the Connection Land admin');
   await page.getByRole('button', { name: 'Next' }).click();
   await expect(popover(page)).toContainText('Main menu');
   await page.getByRole('button', { name: 'Skip tour' }).click();
@@ -49,7 +49,7 @@ test('admin tour starts once, can be skipped, stays skipped, and the Guide butto
   expect(JSON.parse(stored ?? '{}')).toMatchObject({ dashboard: 'skipped' });
 
   await page.getByRole('button', { name: /Guide|Open the guide/ }).click();
-  await expect(popover(page)).toContainText('Welcome to the Connection Rave admin');
+  await expect(popover(page)).toContainText('Welcome to the Connection Land admin');
   for (let i = 0; i < 20 && await page.getByRole('button', { name: 'Next' }).isVisible(); i += 1) await page.getByRole('button', { name: 'Next' }).click();
   await expect(popover(page)).toContainText('Overview');
   await page.getByRole('button', { name: 'Done' }).click();

@@ -5,10 +5,10 @@ import { organizationSchema } from '@/lib/seo/structured-data';
 describe('site branding from Admin › Settings › Site', () => {
   it('uses the stored logo, alt text, favicon and name', () => {
     expect(normaliseBranding({
-      logo: { src: '/assets/new-logo.svg', alt: 'Connection Rave', mediaId: 'm1' },
+      logo: { src: '/assets/new-logo.svg', alt: 'Connection Land', mediaId: 'm1' },
       favicon: { src: 'https://cdn.example.com/icon.png', alt: '' },
-      name: 'Connection Rave',
-    })).toEqual({ name: 'Connection Rave', logo: { src: '/assets/new-logo.svg', alt: 'Connection Rave' }, favicon: 'https://cdn.example.com/icon.png', theme: 'connection' });
+      name: 'Connection Land',
+    })).toEqual({ name: 'Connection Land', logo: { src: '/assets/new-logo.svg', alt: 'Connection Land' }, favicon: 'https://cdn.example.com/icon.png', theme: 'connection' });
   });
 
   it('falls back to the bundled brand when nothing usable is stored', () => {

@@ -43,7 +43,7 @@ describe('SMTP settings', () => {
   });
 });
 
-const brand: EmailBrand = { siteName: 'Connection Rave', siteUrl: 'https://connectionland.com.au', logo: { cid: 'logo@x', width: 200, height: 54, alt: 'Connection' }, contactEmail: 'hello@example.com', socials: [{ label: 'Instagram', href: 'https://instagram.com/x' }] };
+const brand: EmailBrand = { siteName: 'Connection Land', siteUrl: 'https://connectionland.com.au', logo: { cid: 'logo@x', width: 200, height: 54, alt: 'Connection' }, contactEmail: 'hello@example.com', socials: [{ label: 'Instagram', href: 'https://instagram.com/x' }] };
 const event = { title: 'Hi-Land Perth', when: 'Sat 7 Nov 2026 · 9:00 PM – 3:00 AM', venue: 'Rapture Nightclub, Perth', url: 'https://connectionland.com.au/events/hi-land-perth', posterUrl: 'https://connectionland.com.au/api/v1/media/abc' };
 const booking = { fullName: 'Eve <b>Smith</b>', email: 'eve@example.com', phone: '0400 000 000', groupSize: 6, packageName: 'Gold', table: 'A1', bottles: 'Vodka', specialRequests: 'Birthday', event };
 
@@ -68,7 +68,7 @@ describe('email templates', () => {
   it('falls back to the site name when the logo cannot be drawn', () => {
     const mail = contactReplyEmail({ ...brand, logo: null }, { fullName: 'Eve', email: 'e@x.com', phone: null, enquiryType: null, message: 'Hello there' });
     expect(mail.html).not.toContain('cid:');
-    expect(mail.html).toContain('Connection Rave');
+    expect(mail.html).toContain('Connection Land');
   });
 
   it('VIP emails show the event card and say a request is not a reservation', () => {

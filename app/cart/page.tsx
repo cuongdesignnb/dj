@@ -13,7 +13,7 @@ import { getShopRepository } from '@/lib/shop/repository';
 import ShopError from '../shop/error';
 import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata = buildMetadata({ title: 'Cart | Connection Rave Merchandise', description: 'Review your selected merchandise before checkout.', path: '/cart', indexable: false, follow: false });
+export const metadata = buildMetadata({ title: 'Cart | Connection Land Merchandise', description: 'Review your selected merchandise before checkout.', path: '/cart', indexable: false, follow: false });
 
 /**
  * Server shell. The catalogue is loaded here so the client can check saved

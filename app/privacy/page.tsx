@@ -8,9 +8,9 @@ import { buildMetadata } from '@/lib/seo/metadata';
 
 export const dynamic = 'force-dynamic';
 
-const FALLBACK_TITLE = 'Privacy Policy | Connection Rave';
+const FALLBACK_TITLE = 'Privacy Policy | Connection Land';
 const FALLBACK_DESCRIPTION =
-  'Review the current privacy policy draft for Connection Rave website enquiries, booking requests and communications.';
+  'Review the current privacy policy draft for Connection Land website enquiries, booking requests and communications.';
 
 export async function generateMetadata(): Promise<Metadata> {
   const result = await getLegalRepository().getPrivacy();

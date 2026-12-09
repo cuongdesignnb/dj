@@ -20,7 +20,7 @@ import { recommendProducts } from '@/lib/shop/helpers';
 import { getShopRepository } from '@/lib/shop/repository';
 import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata = buildMetadata({ title: 'Order Status | Connection Rave Merchandise', description: 'Check the status of a Connection Rave merchandise order.', path: '/checkout/result', indexable: false, follow: false });
+export const metadata = buildMetadata({ title: 'Order Status | Connection Land Merchandise', description: 'Check the status of a Connection Land merchandise order.', path: '/checkout/result', indexable: false, follow: false });
 
 function heroSteps(status: CheckoutResultStatus, order?: VerifiedOrder | null): HeroStep[] {
   if (!order || !['paid', 'processing', 'pending'].includes(status)) return [];

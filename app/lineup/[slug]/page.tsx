@@ -58,7 +58,7 @@ export async function generateMetadata({
 
   const artist = result.artist;
   const description = artist.seoDescription ?? `Published artist profile for ${artist.name}.`;
-  return buildMetadata({ title: artist.seoTitle ?? `${artist.name} | Connection Rave`, description, path: `/lineup/${artist.slug}`, canonicalOverride: artist.canonicalOverride, image: artist.portrait.src ? { url: artist.portrait.src, alt: artist.portrait.alt, width: artist.portrait.width, height: artist.portrait.height } : null, indexable: artist.indexable !== false && !isThinProfile({ bio: artist.bio, mediaCount: artist.media.length }), follow: artist.followLinks });
+  return buildMetadata({ title: artist.seoTitle ?? `${artist.name} | Connection Land`, description, path: `/lineup/${artist.slug}`, canonicalOverride: artist.canonicalOverride, image: artist.portrait.src ? { url: artist.portrait.src, alt: artist.portrait.alt, width: artist.portrait.width, height: artist.portrait.height } : null, indexable: artist.indexable !== false && !isThinProfile({ bio: artist.bio, mediaCount: artist.media.length }), follow: artist.followLinks });
 }
 
 export default async function ArtistPage({

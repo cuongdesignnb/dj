@@ -12,7 +12,7 @@ export function organizationSchema(logo = '/assets/logo-connection.svg') {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Connection Rave',
+    name: 'Connection Land',
     url: canonicalUrl('/'),
     logo: /^https:\/\//i.test(logo) ? logo : canonicalUrl(logo),
   } satisfies JsonLd;
@@ -22,7 +22,7 @@ export function websiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Connection Rave',
+    name: 'Connection Land',
     url: canonicalUrl('/'),
   } satisfies JsonLd;
 }
@@ -78,7 +78,7 @@ export function articleSchema(input: { title: string; description?: string | nul
   if (!input.published || !input.publishedAt) return null;
   const published = new Date(input.publishedAt);
   if (Number.isNaN(published.getTime())) return null;
-  const value: JsonLd = { '@context': 'https://schema.org', '@type': 'Article', headline: input.title, mainEntityOfPage: canonicalUrl(input.path), datePublished: published.toISOString(), publisher: { '@type': 'Organization', name: 'Connection Rave', url: canonicalUrl('/') } };
+  const value: JsonLd = { '@context': 'https://schema.org', '@type': 'Article', headline: input.title, mainEntityOfPage: canonicalUrl(input.path), datePublished: published.toISOString(), publisher: { '@type': 'Organization', name: 'Connection Land', url: canonicalUrl('/') } };
   if (input.description) value.description = richTextToPlain(input.description);
   if (input.updatedAt && !Number.isNaN(new Date(input.updatedAt).getTime())) value.dateModified = new Date(input.updatedAt).toISOString();
   if (input.image) value.image = [input.image.startsWith('http') ? input.image : canonicalUrl(input.image)];

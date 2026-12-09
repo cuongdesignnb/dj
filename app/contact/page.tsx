@@ -10,7 +10,7 @@ import { contactEnquiryTypes } from '@/server/services/contact-content';
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const seo = await getContentSeo('contact', { title: 'Contact Connection Rave', description: 'Send a message to the Connection Rave team about events, tickets, partnerships or VIP tables.' });
+  const seo = await getContentSeo('contact', { title: 'Contact Connection Land', description: 'Send a message to the Connection Land team about events, tickets, partnerships or VIP tables.' });
   return buildMetadata({ ...seo, path: '/contact' });
 }
 

@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic';
 type ApiRecord = Record<string, any>;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const seo = await getContentSeo('about', { title: 'About Connection Rave', description: 'Who Connection is, our story and our vision: music, energy and people coming together.' });
+  const seo = await getContentSeo('about', { title: 'About Connection Land', description: 'Who Connection is, our story and our vision: music, energy and people coming together.' });
   return buildMetadata({ ...seo, path: '/about' });
 }
 

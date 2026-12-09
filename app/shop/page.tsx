@@ -32,7 +32,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const result = await loadShop();
   const hasActive = 'data' in result && result.data.products.some((product) => product.status === 'active' && product.indexable !== false);
   const [seo, listing] = await Promise.all([
-    getContentSeo('shop', { title: 'Merchandise | Connection Rave', description: 'Explore published Connection Rave merchandise, apparel, accessories, posters and collectibles.' }),
+    getContentSeo('shop', { title: 'Merchandise | Connection Land', description: 'Explore published Connection Land merchandise, apparel, accessories, posters and collectibles.' }),
     fetchPublicListingContent(publicApiBaseUrl(), 'shop-list'),
   ]);
   return buildMetadata({

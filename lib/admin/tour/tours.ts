@@ -43,7 +43,7 @@ export const ADMIN_TOURS: AdminTour[] = [
     title: 'Admin overview',
     match: route('/admin'),
     steps: [
-      { title: 'Welcome to the Connection Rave admin', body: 'A one-minute tour of where things are. Use Next and Back, or Skip tour to close it — you can replay it from the Guide button.' },
+      { title: 'Welcome to the Connection Land admin', body: 'A one-minute tour of where things are. Use Next and Back, or Skip tour to close it — you can replay it from the Guide button.' },
       ...shellSteps,
       { target: '#quick-actions', title: 'Quick actions', body: 'Shortcuts to the tasks used most often.', side: 'top' },
       { target: '#overview', title: 'Overview', body: 'A summary of events, content and orders that need attention.', side: 'top' },

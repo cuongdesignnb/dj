@@ -4,7 +4,7 @@ import AdminThemePin from '@/components/admin/AdminThemePin';
 
 // Every admin screen is private: never indexed, never followed.
 export const metadata: Metadata = {
-  title: { absolute: 'Admin — Connection Rave', template: '%s — Admin — Connection Rave' },
+  title: { absolute: 'Admin — Connection Land', template: '%s — Admin — Connection Land' },
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 };
 

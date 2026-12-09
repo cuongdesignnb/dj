@@ -8,7 +8,7 @@ import { verifyIssuedTicketToken } from '@/server/services/tickets/verify';
 
 export const metadata: Metadata = {
   title: siteTitle('Ticket Verification'),
-  description: 'Verify a Connection Rave ticket QR code.',
+  description: 'Verify a Connection Land ticket QR code.',
   robots: { index: false, follow: false },
 };
 

@@ -59,12 +59,12 @@ export async function generateMetadata({
   // A preview is described as a preview — never as event photography.
   const preview = collection.status !== 'published';
   const title = preview
-    ? `${collection.title} Gallery Preview | Connection Rave`
-    : `${collection.title} Gallery | Connection Rave`;
+    ? `${collection.title} Gallery Preview | Connection Land`
+    : `${collection.title} Gallery | Connection Land`;
   const description = preview
-    ? `Explore the ${collection.title} gallery preview with crowd, artist, venue and production visuals from the Connection Rave experience.`
+    ? `Explore the ${collection.title} gallery preview with crowd, artist, venue and production visuals from the Connection Land experience.`
     : (collection.description ??
-      `Explore the ${collection.title} gallery from Connection Rave.`);
+      `Explore the ${collection.title} gallery from Connection Land.`);
 
   return buildMetadata({ title, description, path: `/gallery/${collection.slug}`, canonicalOverride: collection.canonicalOverride, image: collection.cover.src ? { url: collection.cover.src, alt: collection.cover.alt, width: collection.cover.width, height: collection.cover.height } : null, indexable: !preview && collection.indexable !== false, follow: collection.followLinks });
 }

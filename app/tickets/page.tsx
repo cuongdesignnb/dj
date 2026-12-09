@@ -63,10 +63,10 @@ async function loadScopedTicketsPage(searchParams: Promise<PageSearchParams>) {
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<PageSearchParams> }): Promise<Metadata> {
   const { eventSlug, result } = await loadScopedTicketsPage(searchParams);
-  if ('error' in result) return buildMetadata({ title: 'Tickets | Connection Rave', description: 'Ticket information from Connection Rave.', path: '/tickets', indexable: false });
+  if ('error' in result) return buildMetadata({ title: 'Tickets | Connection Land', description: 'Ticket information from Connection Land.', path: '/tickets', indexable: false });
   const event = result.data.event;
   // Only the default event's /tickets is indexed; `?event=` variants share that canonical path.
-  return buildMetadata({ title: `${event.title} Tickets | Connection Rave`, description: `Review ticket information for ${event.title} and continue to the official provider when a provider is configured.`, path: '/tickets', image: event.image.src ? { url: event.image.src, alt: event.image.alt, width: event.image.width, height: event.image.height } : null, indexable: !eventSlug });
+  return buildMetadata({ title: `${event.title} Tickets | Connection Land`, description: `Review ticket information for ${event.title} and continue to the official provider when a provider is configured.`, path: '/tickets', image: event.image.src ? { url: event.image.src, alt: event.image.alt, width: event.image.width, height: event.image.height } : null, indexable: !eventSlug });
 }
 
 /**

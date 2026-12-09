@@ -17,9 +17,9 @@ import { buildMetadata } from '@/lib/seo/metadata';
 export async function generateMetadata({ searchParams }: { searchParams: Promise<PageSearchParams> }): Promise<Metadata> {
   const { eventSlug, result } = await loadScopedVipPage(searchParams);
   const event = 'data' in result ? result.data.event : 'event' in result ? result.event : null;
-  if (!event) return buildMetadata({ title: 'VIP Tables | Connection Rave', description: 'VIP table information from Connection Rave.', path: '/tables', indexable: false });
+  if (!event) return buildMetadata({ title: 'VIP Tables | Connection Land', description: 'VIP table information from Connection Land.', path: '/tables', indexable: false });
   // Only the default event's /tables is indexed; `?event=` variants share that canonical path.
-  return buildMetadata({ title: `${event.title} VIP Tables | Connection Rave`, description: `Review VIP table and bottle information for ${event.title}. Availability is confirmed directly with the team.`, path: '/tables', image: event.image.src ? { url: event.image.src, alt: event.image.alt, width: event.image.width, height: event.image.height } : null, indexable: !eventSlug });
+  return buildMetadata({ title: `${event.title} VIP Tables | Connection Land`, description: `Review VIP table and bottle information for ${event.title}. Availability is confirmed directly with the team.`, path: '/tables', image: event.image.src ? { url: event.image.src, alt: event.image.alt, width: event.image.width, height: event.image.height } : null, indexable: !eventSlug });
 }
 
 /**

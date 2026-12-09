@@ -141,7 +141,7 @@ export default async function AdminDashboardPage() {
   return (
     <PageReveal>
       <AdminPageHeader
-        eyebrow="Connection Rave"
+        eyebrow="Connection Land"
         title="Dashboard"
         trail={[{ label: 'Dashboard' }]}
         description={`Welcome back, ${firstName}. Here is where things stand.`}

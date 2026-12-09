@@ -64,7 +64,7 @@ export async function generateMetadata({
     return buildMetadata({ title: 'Product Not Found', description: 'This merchandise item is not available.', path: `/shop/${slug}`, indexable: false });
   }
 
-  const title = `${product.seoTitle ?? product.title} | Connection Rave Merchandise`;
+  const title = `${product.seoTitle ?? product.title} | Connection Land Merchandise`;
   const description = product.seoDescription ?? product.excerpt;
   const image = sortedImages(product)[0]?.image;
 

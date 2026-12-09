@@ -110,7 +110,7 @@ export default function Header({ ctaHref, ctaLabel }: HeaderProps = {}) {
       >
         <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Logo with glow animation */}
-          <Link href="/" className="flex items-center group -ml-2 select-none" aria-label="Connection Rave Home">
+          <Link href="/" className="flex items-center group -ml-2 select-none" aria-label="Connection Land Home">
             <motion.div
               whileHover={{ scale: 1.05 }}
               transition={{ type: 'spring', stiffness: 300 }}

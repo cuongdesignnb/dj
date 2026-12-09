@@ -17,10 +17,10 @@ import { buildMetadata } from '@/lib/seo/metadata';
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<PageSearchParams> }): Promise<ReturnType<typeof buildMetadata>> {
   const { result } = await loadScopedVipPage(searchParams);
-  const title = 'VIP Booking Request | Connection Rave';
+  const title = 'VIP Booking Request | Connection Land';
   const description = 'Send a VIP table booking request and share your preferred booth, group size and bottle selection.';
   const event = 'data' in result ? result.data.event : 'event' in result ? result.event : null;
-  return buildMetadata({ title: event ? `${event.title} VIP Booking Request | Connection Rave` : title, description, path: '/book-now', indexable: false, follow: false });
+  return buildMetadata({ title: event ? `${event.title} VIP Booking Request | Connection Land` : title, description, path: '/book-now', indexable: false, follow: false });
 }
 
 /** Experience switch in the hero. Tickets is a link out; VIP Table is this page. */

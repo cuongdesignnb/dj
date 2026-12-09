@@ -31,14 +31,14 @@ const oswald = Oswald({
 
 const baseMetadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: { default: DEFAULT_TITLE, template: '%s | Connection Rave' },
+  title: { default: DEFAULT_TITLE, template: '%s | Connection Land' },
   description: DEFAULT_DESCRIPTION,
-  applicationName: 'Connection Rave',
+  applicationName: 'Connection Land',
   alternates: { canonical: canonicalUrl('/') },
   icons: { icon: '/favicon.ico' },
   openGraph: {
     type: 'website',
-    siteName: 'Connection Rave',
+    siteName: 'Connection Land',
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     url: canonicalUrl('/'),

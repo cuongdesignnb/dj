@@ -21,7 +21,7 @@ import { fetchPublicListingContent, listingEmpty, listingFilter, listingSection 
 
 export async function generateMetadata(): Promise<Metadata> {
   const [seo, listing] = await Promise.all([
-    getContentSeo('past-events', { title: 'Past Events | Connection Rave', description: 'Explore published Connection Rave event archive records.' }),
+    getContentSeo('past-events', { title: 'Past Events | Connection Land', description: 'Explore published Connection Land event archive records.' }),
     fetchPublicListingContent(publicApiBaseUrl(), 'past-events'),
   ]);
   return buildMetadata({

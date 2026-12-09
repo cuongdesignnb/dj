@@ -66,7 +66,7 @@ export async function generateMetadata({
 
   const article = result.article;
   const description = article.seoDescription ?? article.excerpt;
-  return buildMetadata({ title: article.seoTitle ?? `${article.title} | Connection Rave`, description, path: `/news/${article.slug}`, canonicalOverride: article.canonicalOverride, type: 'article', image: article.heroImage.src ? { url: article.heroImage.src, alt: article.heroImage.alt, width: article.heroImage.width, height: article.heroImage.height } : null, indexable: article.status === 'published' && article.indexable !== false, follow: article.followLinks });
+  return buildMetadata({ title: article.seoTitle ?? `${article.title} | Connection Land`, description, path: `/news/${article.slug}`, canonicalOverride: article.canonicalOverride, type: 'article', image: article.heroImage.src ? { url: article.heroImage.src, alt: article.heroImage.alt, width: article.heroImage.width, height: article.heroImage.height } : null, indexable: article.status === 'published' && article.indexable !== false, follow: article.followLinks });
 }
 
 export default async function ArticlePage({
@@ -163,7 +163,7 @@ export default async function ArticlePage({
           cta={{
             title: 'STAY CLOSE TO THE STORY',
             subtitle:
-              'Get the latest news, behind the scenes and exclusive content from Connection Rave. Be part of what is next.',
+              'Get the latest news, behind the scenes and exclusive content from Connection Land. Be part of what is next.',
             primary: { label: 'Explore Gallery', href: '/gallery' },
             secondary: { label: 'Get Tickets', href: '/tickets' },
             background: page?.ok ? page.data.finalCta.background : undefined,

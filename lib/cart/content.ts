@@ -8,7 +8,7 @@ export const CART_CONTENT = {
     eyebrow: 'Merchandise Cart',
     title: 'YOUR CART',
     description:
-      'Review your selected Connection Rave merchandise before checkout. Limited drops. A brighter tomorrow starts with what you wear.',
+      'Review your selected Connection Land merchandise before checkout. Limited drops. A brighter tomorrow starts with what you wear.',
     visual: { src: '/assets/hero-crowd.jpg', alt: '' },
     sideNotes: ['MUSIC', 'PEOPLE', 'CULTURE', 'A BRIGHTER', 'TOMORROW'],
   },

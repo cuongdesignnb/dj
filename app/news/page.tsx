@@ -20,7 +20,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const result = await loadNews();
   const hasPublished = 'data' in result && result.data.articles.some((article) => article.status === 'published' && article.indexable !== false);
   const [seo, listing] = await Promise.all([
-    getContentSeo('news', { title: 'News & Stories | Connection Rave', description: 'Read published Connection Rave announcements, event updates, artist stories and community features.' }),
+    getContentSeo('news', { title: 'News & Stories | Connection Land', description: 'Read published Connection Land announcements, event updates, artist stories and community features.' }),
     fetchPublicListingContent(publicApiBaseUrl(), 'news-list'),
   ]);
   return buildMetadata({

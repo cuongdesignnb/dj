@@ -14,7 +14,7 @@ import { getContentSeo } from '@/lib/seo/content';
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
   const params = await searchParams;
   const query = Array.isArray(params.q) ? params.q[0] : params.q;
-  const seo = await getContentSeo('faq', { title: 'FAQ | Connection Rave', description: 'Find published answers about Connection Rave tickets, entry, VIP table requests, venue information and event updates.' });
+  const seo = await getContentSeo('faq', { title: 'FAQ | Connection Land', description: 'Find published answers about Connection Land tickets, entry, VIP table requests, venue information and event updates.' });
   return buildMetadata({ ...seo, path: '/faq', indexable: !query?.trim() && seo.indexable });
 }
 

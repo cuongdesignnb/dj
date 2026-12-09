@@ -44,7 +44,7 @@ function Brand({ compact }: { compact: boolean }) {
         <span className="mx-auto grid h-10 w-10 place-items-center rounded-full border-2 border-rave-red font-heading text-lg font-bold text-white">C</span>
       ) : (
         <>
-          <span className="block font-heading text-xl font-black italic uppercase tracking-wide text-rave-red">Connection Rave</span>
+          <span className="block font-heading text-xl font-black italic uppercase tracking-wide text-rave-red">Connection Land</span>
           <span className="block font-heading text-sm uppercase tracking-[0.45em] text-white">Destiny</span>
           <span className="mt-2 block text-[10px] uppercase tracking-[0.5em] text-admin-muted">Admin Panel</span>
         </>
