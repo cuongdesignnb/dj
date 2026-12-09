@@ -238,11 +238,11 @@ function HeroSponsors() {
     <motion.div variants={fadeUp} data-sponsor-slot="hero" className="mt-10 sm:mt-14 w-full max-w-3xl border-t border-white/[0.08] pt-6">
       <div className="flex flex-wrap items-end justify-center gap-x-10 gap-y-5 sm:gap-x-14">
         {sponsors.map((sponsor) => (
-          <div key={sponsor.id} className="flex flex-col items-center gap-2 opacity-75 transition-opacity duration-300 hover:opacity-100">
+          <div key={sponsor.id} className="flex flex-col items-center gap-2 opacity-90 transition-opacity duration-300 hover:opacity-100">
             {sponsor.role && (
               <span className="text-[9px] tracking-[0.3em] uppercase text-rave-muted font-heading font-semibold">{sponsor.role}</span>
             )}
-            <div className="h-[26px] sm:h-[30px] flex items-center select-none">
+            <div className="h-[46px] sm:h-[56px] flex items-center select-none">
               <PartnerLogo logo={sponsor.logo} name={sponsor.name} eager className="h-full w-auto max-w-[130px] object-contain" />
             </div>
             <span className="sr-only"> {sponsor.name}</span>

@@ -135,7 +135,7 @@ export default function EventFooter({ event, routes }: Props) {
             </h4>
             <div data-sponsor-slot="event-footer" className="flex flex-wrap items-center gap-x-6 gap-y-4">
               {partners.map((p) => (
-                <div key={p.id} className="h-8 flex items-center">
+                <div key={p.id} className="h-14 flex items-center">
                   <PartnerLogo logo={p.logo} name={p.name} className="h-full w-auto max-w-[150px] object-contain opacity-80 hover:opacity-100 transition-opacity" />
                 </div>
               ))}

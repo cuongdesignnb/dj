@@ -75,9 +75,9 @@ function MarqueeStrip({ items }: { items: MarqueeItem[] }) {
   const renderHalf = (copy: number) => (
     <ul className="flex shrink-0 items-center" aria-hidden={copy === 1 || undefined}>
       {half.map((item, i) => (
-        <li key={`${copy}-${item.id}-${i}`} className="flex h-10 shrink-0 items-center px-8 md:px-12">
+        <li key={`${copy}-${item.id}-${i}`} className="flex h-16 shrink-0 items-center px-8 md:px-12">
           {item.logo
-            ? <PartnerLogo logo={item.logo} name={item.label} className="h-7 w-auto max-w-[150px] object-contain opacity-60 transition-opacity duration-300 hover:opacity-100" />
+            ? <PartnerLogo logo={item.logo} name={item.label} className="h-12 w-auto max-w-[150px] object-contain opacity-80 transition-opacity duration-300 hover:opacity-100" />
             : <span className="whitespace-nowrap font-heading text-sm tracking-wider text-white/50">{item.label}</span>}
         </li>
       ))}
@@ -182,13 +182,13 @@ export default function PartnersFooter({ footer, event = null, brand = false, co
                     <span className="text-[10px] tracking-[0.35em] uppercase text-rave-muted font-heading font-medium group-hover:text-white transition-colors">
                       {sponsor.role ?? 'Official Partner'}
                     </span>
-                    <motion.div className="h-9 flex items-center select-none" whileHover={{ scale: 1.1 }}>
+                    <motion.div className="h-16 flex items-center select-none" whileHover={{ scale: 1.1 }}>
                       {sponsor.href ? (
                         <a href={sponsor.href} target="_blank" rel="noopener noreferrer" aria-label={sponsor.name} className="h-full flex items-center">
-                          <PartnerLogo logo={sponsor.logo} name={sponsor.name} className="h-full w-auto max-w-[180px] object-contain opacity-60 group-hover:opacity-100 transition-opacity" />
+                          <PartnerLogo logo={sponsor.logo} name={sponsor.name} className="h-full w-auto max-w-[180px] object-contain opacity-85 group-hover:opacity-100 transition-opacity" />
                         </a>
                       ) : (
-                        <PartnerLogo logo={sponsor.logo} name={sponsor.name} className="h-full w-auto max-w-[180px] object-contain opacity-60 group-hover:opacity-100 transition-opacity" />
+                        <PartnerLogo logo={sponsor.logo} name={sponsor.name} className="h-full w-auto max-w-[180px] object-contain opacity-85 group-hover:opacity-100 transition-opacity" />
                       )}
                     </motion.div>
                   </motion.div>

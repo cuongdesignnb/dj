@@ -142,7 +142,7 @@ export default function EventsFooter({ footer }: { footer: EventsFooterData }) {
                     <PartnerLogo
                       logo={partner.logo}
                       name={partner.name}
-                      className="h-8 w-auto max-w-full object-contain opacity-80 transition-opacity duration-300 hover:opacity-100"
+                      className="h-14 w-auto max-w-full object-contain opacity-80 transition-opacity duration-300 hover:opacity-100"
                     />
                   </div>
                 ))}
