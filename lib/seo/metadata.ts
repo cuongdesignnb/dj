@@ -10,7 +10,7 @@ export type SeoImage = { url: string; alt?: string | null; width?: number | null
  * selected a page-specific asset yet. This is a real local asset, not a
  * generated placeholder or business claim.
  */
-export const DEFAULT_OG_IMAGE = '/assets/event-poster.jpg';
+export const DEFAULT_OG_IMAGE = '/assets/connection-social.jpg';
 
 function absoluteImageUrl(url: string) {
   return /^https?:\/\//i.test(url) ? url : canonicalUrl(url);
@@ -31,7 +31,7 @@ export function buildMetadata(input: {
   const description = richTextToPlain(input.description) || DEFAULT_DESCRIPTION;
   const selectedImage = input.image?.url
     ? input.image
-    : { url: DEFAULT_OG_IMAGE, alt: 'Connection Rave event poster', width: 1200, height: 800 };
+    : { url: DEFAULT_OG_IMAGE, alt: 'Connection logo', width: 1200, height: 630 };
   const images = [
     {
       url: absoluteImageUrl(selectedImage.url),

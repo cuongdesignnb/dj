@@ -2,6 +2,7 @@ import 'server-only';
 
 import { db } from '@/server/db/client';
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from './config';
+import { DEFAULT_OG_IMAGE } from './metadata';
 
 export async function getContentSeo(slug: string, fallback: { title: string; description: string }) {
   if (!process.env.DATABASE_URL) {
@@ -28,6 +29,6 @@ export async function getGlobalSeoDefaults() {
   return {
     title: typeof values['seo.default_title'] === 'string' ? values['seo.default_title'] : DEFAULT_TITLE,
     description: typeof values['seo.default_description'] === 'string' ? values['seo.default_description'] : DEFAULT_DESCRIPTION,
-    image: typeof values['seo.default_og_image'] === 'string' ? values['seo.default_og_image'] : '/assets/event-poster.jpg',
+    image: typeof values['seo.default_og_image'] === 'string' ? values['seo.default_og_image'] : DEFAULT_OG_IMAGE,
   };
 }

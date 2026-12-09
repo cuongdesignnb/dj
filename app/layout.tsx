@@ -10,6 +10,7 @@ import { getSponsors } from '@/server/services/sponsors';
 import "./globals.css";
 import MouseGlow from "@/components/ui/MouseGlow";
 import { canonicalUrl } from '@/lib/seo/canonical';
+import { DEFAULT_OG_IMAGE } from '@/lib/seo/metadata';
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, robotsFor, siteUrl } from '@/lib/seo/config';
 import { jsonLd, organizationSchema, websiteSchema } from '@/lib/seo/structured-data';
 
@@ -41,9 +42,9 @@ const baseMetadata: Metadata = {
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     url: canonicalUrl('/'),
-    images: [{ url: canonicalUrl('/assets/event-poster.jpg'), width: 1200, height: 800, alt: 'DESTINY event poster' }],
+    images: [{ url: canonicalUrl(DEFAULT_OG_IMAGE), width: 1200, height: 630, alt: 'Connection logo' }],
   },
-  twitter: { card: 'summary_large_image', title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, images: [canonicalUrl('/assets/event-poster.jpg')] },
+  twitter: { card: 'summary_large_image', title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, images: [canonicalUrl(DEFAULT_OG_IMAGE)] },
   robots: robotsFor(),
 };
 

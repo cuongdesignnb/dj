@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { publicApi } from '@/lib/api/public';
+import { DEFAULT_OG_IMAGE } from '@/lib/seo/metadata';
 import { HOME_SECTION_DEFAULTS } from '@/lib/admin/content/definitions';
 import { eventDateText, eventScheduleText } from '@/lib/events/presentation';
 import { youtubeId } from '@/lib/home/youtube';
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Connection Rave',
     description: 'Connection brings music, energy and people together. Find upcoming events, artists, aftermovies and past nights.',
-    images: ['/assets/event-poster.jpg'],
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: 'Connection logo' }],
   },
 };
 
