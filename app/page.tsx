@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { publicApi } from '@/lib/api/public';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo/metadata';
+import { canonicalUrl } from '@/lib/seo/canonical';
 import { HOME_SECTION_DEFAULTS } from '@/lib/admin/content/definitions';
 import { eventDateText, eventScheduleText } from '@/lib/events/presentation';
 import { youtubeId } from '@/lib/home/youtube';
@@ -22,6 +23,9 @@ export const metadata: Metadata = {
   title: 'Connection Land | Music, Events & Experiences',
   description: 'Connection brings music, energy and people together. Find upcoming events, artists, aftermovies and past nights.',
   openGraph: {
+    type: 'website',
+    siteName: 'Connection Land',
+    url: canonicalUrl('/'),
     title: 'Connection Land',
     description: 'Connection brings music, energy and people together. Find upcoming events, artists, aftermovies and past nights.',
     images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: 'Connection logo' }],
