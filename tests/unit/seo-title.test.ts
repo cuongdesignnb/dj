@@ -26,4 +26,9 @@ describe('page titles name the site exactly once', () => {
     expect((metadata.twitter as { title?: string }).title).toBe('Gallery | Connection Land');
     expect(buildMetadata({ title: 'HI-LAND PERTH', path: '/events/hi-land-perth' }).title).toEqual({ absolute: 'HI-LAND PERTH | Connection Land' });
   });
+
+  it('shows the current site name in descriptions saved with the old one', () => {
+    const meta = buildMetadata({ title: 'RYAL', description: 'RYAL is part of the lineup by Connection Rave.', path: '/lineup/ryal' });
+    expect(meta.description).toBe('RYAL is part of the lineup by Connection Land.');
+  });
 });

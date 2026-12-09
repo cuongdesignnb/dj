@@ -7,11 +7,15 @@ export const DEFAULT_TITLE = 'Connection Land | Music, Events & Experiences';
  * Page titles name the site exactly once. Editors and code often already end a
  * title with "| Connection Land"; only titles without the name get it appended.
  */
-/** The brand's former name; titles saved with it in Admin show the current name. */
+/** The brand's former name; text saved with it in Admin shows the current name. */
 const LEGACY_SITE_NAME = /connection rave/gi;
 
+export function currentSiteName(text: string): string {
+  return text.replace(LEGACY_SITE_NAME, SITE_NAME);
+}
+
 export function brandTitle(raw: string | null | undefined): string {
-  const title = (raw?.trim() || DEFAULT_TITLE).replace(LEGACY_SITE_NAME, SITE_NAME);
+  const title = currentSiteName(raw?.trim() || DEFAULT_TITLE);
   return title.toLowerCase().includes(SITE_NAME.toLowerCase()) ? title : `${title} | ${SITE_NAME}`;
 }
 
