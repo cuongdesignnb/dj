@@ -34,9 +34,9 @@ export default function PastEventsGallery({ copy, events, albums }: { copy: Home
         {events.length > 0 && (
           <motion.ul variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true }} className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {events.map((event) => (
-              <motion.li key={event.slug} variants={fadeUp}>
-                <NavigationLink href={`/events/${encodeURIComponent(event.slug)}`} className="group block overflow-hidden rounded-2xl border border-white/[0.08] bg-rave-panel/60 transition-colors hover:border-rave-red/50">
-                  <span className="relative block aspect-[4/5] overflow-hidden bg-rave-deep">
+              <motion.li key={event.slug} variants={fadeUp} className="h-full">
+                <NavigationLink href={`/events/${encodeURIComponent(event.slug)}`} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-rave-panel/60 transition-colors hover:border-rave-red/50">
+                  <span className="relative block aspect-[4/5] shrink-0 overflow-hidden bg-rave-deep">
                     {event.poster ? (
                       <Image src={event.poster.src} alt="" fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover grayscale-[35%] transition duration-500 group-hover:scale-[1.04] group-hover:grayscale-0" />
                     ) : (
@@ -44,9 +44,9 @@ export default function PastEventsGallery({ copy, events, albums }: { copy: Home
                     )}
                     <span className="absolute left-3 top-3 rounded-full bg-rave-black/70 px-3 py-1 font-heading text-[10px] uppercase tracking-[0.2em] text-white/85">Past event</span>
                   </span>
-                  <span className="block p-4">
-                    <span className="block font-heading text-lg font-black uppercase text-white">{event.title}</span>
-                    {(event.date || event.venue) && <span className="mt-1 block text-xs text-rave-muted">{[event.date, event.venue].filter(Boolean).join(' · ')}</span>}
+                  <span className="flex flex-1 flex-col p-4">
+                    <span className="line-clamp-1 font-heading text-lg font-black uppercase text-white">{event.title}</span>
+                    {(event.date || event.venue) && <span className="mt-1 line-clamp-2 min-h-[2lh] text-xs text-rave-muted">{[event.date, event.venue].filter(Boolean).join(' · ')}</span>}
                   </span>
                 </NavigationLink>
               </motion.li>
