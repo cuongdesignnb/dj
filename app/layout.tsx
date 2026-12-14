@@ -29,13 +29,22 @@ const oswald = Oswald({
   display: "swap",
 });
 
+/** Bundled Connection emblem; ?v= busts the browser's long-lived favicon cache. */
+const DEFAULT_ICONS: Metadata['icons'] = {
+  icon: [
+    { url: '/favicon.ico?v=2', sizes: 'any' },
+    { url: '/icon-192.png?v=2', type: 'image/png', sizes: '192x192' },
+  ],
+  apple: '/apple-touch-icon.png?v=2',
+};
+
 const baseMetadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: DEFAULT_TITLE, template: '%s | Connection Land' },
   description: DEFAULT_DESCRIPTION,
   applicationName: 'Connection Land',
   alternates: { canonical: canonicalUrl('/') },
-  icons: { icon: '/favicon.ico' },
+  icons: DEFAULT_ICONS,
   openGraph: {
     type: 'website',
     siteName: 'Connection Land',
@@ -51,7 +60,7 @@ const baseMetadata: Metadata = {
 /** Favicon from Admin › Settings › Site, falling back to the bundled icon. */
 export async function generateMetadata(): Promise<Metadata> {
   const branding = await getSiteBranding();
-  return { ...baseMetadata, icons: { icon: branding.favicon ?? '/favicon.ico' } };
+  return { ...baseMetadata, icons: branding.favicon ? { icon: branding.favicon, apple: '/apple-touch-icon.png?v=2' } : DEFAULT_ICONS };
 }
 
 export default async function RootLayout({
